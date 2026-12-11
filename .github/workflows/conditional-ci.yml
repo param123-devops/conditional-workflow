@@ -2,7 +2,7 @@ name: Conditional Execution
 
 on: 
   push:
-    branches: [main, feature/*]
+    branches: [main, 'feature/**']
 
 jobs:
   build:
