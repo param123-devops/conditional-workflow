@@ -18,4 +18,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: test job executed
-        run: echo 'test job executed only if commi to feature branch'
+        run: echo 'test job pushed commit to feature branch'
