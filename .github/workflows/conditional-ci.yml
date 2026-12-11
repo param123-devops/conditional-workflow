@@ -2,19 +2,20 @@ name: Conditional Execution
 
 on: 
   push:
-    branches: [main]
+    branches: [main, feature]
 
 jobs:
-  build_jobs:
+  build:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - name: Build application when pushed
-        run: echo 'Build application when pushed'
+      - name: Build application at every push
+        run: echo 'Build application at every push'
 
-  deploy_job:
-    if: github.event_name == 'workflow_dispatch'
+  test:
+    needs: build
+    if: startsWith(github.ref, 'refs/heads/feature/') && success()
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy application when manually triggered
-        run: echo 'Deploy application when manually triggered'
+      - name: test job executed
+        run: echo 'test job executed only if commi to feature branch'
