@@ -10,7 +10,6 @@ jobs:
     steps:
       - name: Build application at every push
         run: echo 'Build application at every push'
-
   test:
     needs: build
     if: startsWith(github.ref, 'refs/heads/feature/') && success()
