@@ -2,12 +2,7 @@ name: Conditional CI Pipeline
 
 on: 
   push:
-<<<<<<< HEAD
     branches: [main, 'feature/**']
-=======
-    branches: [main, feature/**]
->>>>>>> feature/test-branch
-
 jobs:
   build:
     if: github.event_name == 'push'
